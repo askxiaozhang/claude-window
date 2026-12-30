@@ -1,0 +1,46 @@
+name: ClaudeWindow
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  TailcatKit:
+    path: .build/tailcat/swift
+targets:
+  ClaudeWindow:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - path: Private/PV.sealed
+        buildPhase: resources
+      - path: ../server/mobile
+        includes: [app.js, style.css, index.html]
+        buildPhase: resources
+      - path: .build/tailcat/LICENSE
+        buildPhase: resources
+    dependencies:
+      - package: TailcatKit
+        product: TailcatKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.ClaudeWindow
+        PRODUCT_NAME: ClaudeWindow
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: 4
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Claude Window"
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "解锁个人的 Claude Window 远程窗口"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "在家中网络直连 自己的 Claude Window 私有窗口。"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+schemes:
+  ClaudeWindow:
+    build:
+      targets:
+        ClaudeWindow: all

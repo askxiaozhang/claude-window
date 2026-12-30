@@ -1,0 +1,10 @@
+server {
+    listen 192.0.2.10:18643 ssl;
+    server_name desktop.example.org;
+    ssl_certificate /etc/claude-window/lan.crt;
+    ssl_certificate_key /etc/claude-window/lan.key;
+    absolute_redirect off;
+    location = / { return 302 /mobile/; }
+    include /etc/nginx/snippets/cw-mobile.conf;
+    location / { return 404; }
+}

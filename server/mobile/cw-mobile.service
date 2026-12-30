@@ -1,0 +1,18 @@
+[Unit]
+Description=Claude Window local X11 bridge
+Requires=cw-mobile.socket
+After=cw-mobile.socket
+
+[Service]
+User=pureapps
+WorkingDirectory=/opt/claude-window
+EnvironmentFile=/etc/claude-window/session.env
+ExecStart=/usr/bin/python3 -B mobile.py
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+LimitCORE=0
+Restart=on-failure
+RestartSec=5

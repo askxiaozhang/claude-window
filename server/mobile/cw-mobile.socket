@@ -1,0 +1,12 @@
+[Unit]
+Description=Claude Window mobile socket
+
+[Socket]
+ListenStream=/run/cw-mobile.sock
+SocketUser=www-data
+SocketGroup=www-data
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

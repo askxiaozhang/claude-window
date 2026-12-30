@@ -1,0 +1,33 @@
+#!/usr/bin/python3
+"""Accept committed, single-line text only for the focused Xpra window."""
+import json
+import subprocess
+import sys
+
+def focused():
+    return int(subprocess.check_output(["xdotool", "getwindowfocus"], timeout=1))
+
+def commit(xid, text):
+    if type(xid) is not int or not 0 < xid < 2**32:
+        return False
+    if not isinstance(text, str) or not 0 < len(text) <= 128:
+        return False
+    if any(ord(c) < 32 or 127 <= ord(c) < 160 for c in text):
+        return False
+    # Keep text off the command line and never synthesize Return.
+    for i in range(0, len(text), 6):
+        if focused() != xid:
+            return False
+        subprocess.run(["xdotool", "type", "--window", str(xid), "--delay", "40",
+                        "--file", "-"], input=text[i:i+6].encode(), check=True, timeout=2)
+    return True
+
+while True:
+    line = sys.stdin.buffer.readline(4096)
+    if not line or not line.endswith(b"\n"):
+        break
+    try:
+        ok = commit(*json.loads(line))
+    except (TypeError, ValueError, OSError, subprocess.SubprocessError):
+        ok = False
+    print("ok" if ok else "rejected", flush=True)
